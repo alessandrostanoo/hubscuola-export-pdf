@@ -1,12 +1,12 @@
 # HUB Scuola · Local PDF Export
 
-A Chromium extension for combining local PDFs, PNGs and JPEGs into one PDF. This edition packages the local-file exporter from the HUB Scuola project. It works with documents already on your computer. Reader capture and decryption are outside this edition.
+A Chromium extension for combining local PDFs, PNGs and JPEGs into one PDF. This edition packages the local-file exporter from the HUB Scuola project. It works with documents already on your computer. The toolbar also captures the currently visible reader page as a PNG.
 
 ![Local document export screen](docs/anteprima.png)
 
 ## Install
 
-Extract the source, enable **Developer mode** at `chrome://extensions` or `edge://extensions`, and select **Load unpacked**. Choose the directory containing `manifest.json`. Click the extension's toolbar icon to open the export page.
+Extract the source, enable **Developer mode** at `chrome://extensions` or `edge://extensions`, and select **Load unpacked**. Choose the directory containing `manifest.json`. Click the extension toolbar icon and choose **Open PDF exporter**.
 
 ## Build a PDF
 
@@ -18,4 +18,8 @@ Folder import recognizes numbered file names and can use page images from suppor
 
 ## How it works
 
-`background.js` opens the export page. `src/export-files.js` collects and sorts the inputs. `export.js` builds the output using the bundled PDF library in `lib/`. The extension requests the browser's downloads permission to save the result. The screenshot shows the original Italian interface.
+`capture.js` uses the browser capture API after a click in the toolbar popup. `src/export-files.js` collects and sorts the inputs. `export.js` builds the output using the bundled PDF library in `lib/`. The extension requests the browser's downloads permission to save the result. The screenshot shows the original Italian interface.
+
+## Capture a reader page
+
+Open the reader and display the page you want. Click the extension icon and choose **Save visible page as PNG**. The image includes the visible tab viewport. To build a multi-page PDF, capture the pages you need, open the exporter and select the saved images in reading order. This flow requires no access to reader cookies or decryption keys.

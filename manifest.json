@@ -3,13 +3,12 @@
   "name": "Export PDF locale",
   "version": "1.0.0",
   "permissions": [
+    "activeTab",
     "downloads"
   ],
   "action": {
-    "default_title": "Apri esportazione PDF"
-  },
-  "background": {
-    "service_worker": "background.js"
+    "default_title": "Capture the visible page or open PDF export",
+    "default_popup": "capture.html"
   },
   "icons": {
     "16": "icons/icon16.png",
