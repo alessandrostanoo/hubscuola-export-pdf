@@ -1,0 +1,25 @@
+:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #173540; background: #f1f5f6; }
+* { box-sizing: border-box; }
+main { width: min(720px, 100%); margin: 0 auto; padding: 24px 16px 56px; }
+header, .actions, li { display: flex; align-items: center; gap: .65rem; }
+header { margin: .75rem 0 1.4rem; }
+h1, h2 { margin: 0; line-height: 1.25; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.15rem; }
+section { background: white; border: 1px solid #d5e0e3; border-radius: 12px; padding: 1.2rem; margin: .8rem 0; }
+p { margin: .55rem 0 .8rem; }
+p:empty { display: none; }
+.actions { flex-wrap: wrap; }
+button, .picker { font: inherit; color: inherit; padding: .4rem .8rem; border-radius: 6px; background: #f3f7f8; border: 1px solid #bdcdd2; cursor: pointer; }
+.picker { position: relative; overflow: hidden; }
+.picker input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.picker:focus-within { outline: 2px solid #075968; }
+button:disabled { opacity: .5; cursor: default; }
+.primary { color: white; background: #075968; }
+#filename { border: 1px solid #bdcdd2; border-radius: 5px; font: inherit; padding: .4rem; width: min(100%, 18rem); margin: 4px; }
+ol { padding: 0; }
+li { padding: .4rem 0; border-bottom: 1px solid #e0e7e9; }
+li label { flex: 1; overflow-wrap: anywhere; }
+li button { padding: .15rem .45rem; }
+#status, #reader-info, #original-links { overflow-wrap: anywhere; }
+#original-links a { display: inline-block; margin: .5rem 1rem 0 0; color: #075968; }

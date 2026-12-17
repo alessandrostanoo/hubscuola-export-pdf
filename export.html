@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esporta libro · Book to PDF</title>
+  <link rel="stylesheet" href="export.css">
+</head>
+<body>
+  <main>
+    <header><img src="icons/icon48.png" width="36" height="36" alt=""><h1>Esporta libro</h1></header>
+    <section id="reader" hidden>
+      <h2 id="reader-title">Lettore</h2>
+      <p id="reader-info" role="status"></p>
+      <div class="actions" id="reader-actions"></div>
+      <div id="original-links"></div>
+    </section>
+    <section>
+      <h2>Importa un’esportazione locale</h2>
+      <p>Scegli PDF, immagini JPG o PNG, oppure la cartella di un libro. Per kindle-ai-export seleziona la cartella che contiene <code>metadata.json</code> e <code>pages</code>.</p>
+      <div class="actions">
+        <label class="picker">Scegli file<input id="files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg"></label>
+        <label class="picker">Scegli cartella<input id="folder" type="file" multiple webkitdirectory></label>
+      </div>
+    </section>
+    <section>
+      <h2>Contenuto del PDF</h2>
+      <p id="empty">I file aggiunti appariranno qui in ordine di esportazione.</p>
+      <ol id="items"></ol>
+      <label for="filename">Nome del PDF</label>
+      <input id="filename" type="text" value="Libro" maxlength="120">
+      <button id="export" class="primary" type="button" disabled>Salva PDF</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="src/export-files.js"></script>
+  <script src="export.js"></script>
+</body>
+</html>
